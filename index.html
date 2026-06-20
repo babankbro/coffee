@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Brown | Premium Coffee Shop & Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navbar with Tabs -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Brew & Brown</a>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="home-tab">หน้าหลัก</button>
+                <button class="tab-btn" data-tab="booking-tab">จองโต๊ะ</button>
+                <button class="tab-btn" data-tab="staff-tab">จัดการคิว (พนักงาน)</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TAB 1: Home (Original Landing Page) -->
+    <div id="home-tab" class="tab-content active">
+        <header class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1>สัมผัสความเข้มข้น<br>ในทุกหยด</h1>
+                <p>ดื่มด่ำกับกาแฟคั่วบดระดับพรีเมียม ในบรรยากาศสุดอบอุ่น<br>ที่เราคัดสรรเมล็ดกาแฟที่ดีที่สุดเพื่อคุณ</p>
+                <button class="btn btn-primary switch-booking-btn">จองโต๊ะเลย</button>
+            </div>
+        </header>
+
+        <section class="menu-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>เมนูแนะนำ</h2>
+                    <p>คัดสรรเมนูสุดพิเศษเพื่อช่วงเวลาดีๆ ของคุณ</p>
+                </div>
+                
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/menu_cappuccino.png" alt="Cappuccino" class="menu-image">
+                            <div class="price-tag">฿95</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>คาปูชิโน่ร้อน</h3>
+                            <p>เอสเพรสโซ่เข้มข้นผสมผสานกับนมร้อนและฟองนมนุ่มละมุน</p>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/menu_iced_macchiato.png" alt="Iced Caramel Macchiato" class="menu-image">
+                            <div class="price-tag">฿120</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>ไอซ์ คาราเมล มัคคิอาโต้</h3>
+                            <p>ความหอมหวานของคาราเมลและวานิลลา ตัดกับเอสเพรสโซ่ช็อตอย่างลงตัว</p>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/menu_croissant.png" alt="Almond Croissant" class="menu-image">
+                            <div class="price-tag">฿85</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>อัลมอนด์ครัวซองต์</h3>
+                            <p>ครัวซองต์อบสดใหม่ กรอบนอกนุ่มใน หอมเนยแท้และอัลมอนด์สไลด์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 2: Booking (Reservation System) -->
+    <div id="booking-tab" class="tab-content">
+        <header class="hero booking-hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content booking-hero-content">
+                <div class="hero-text">
+                    <h1>จองโต๊ะล่วงหน้า<br>รับประกันที่นั่งสุดชิล</h1>
+                    <p>ไม่ต้องรอคิว เพียงจองล่วงหน้าผ่านระบบออนไลน์</p>
+                </div>
+
+                <div class="booking-card">
+                    <h2>จองโต๊ะของคุณ</h2>
+                    <form id="bookingForm" class="booking-form">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingDate">วันที่จอง</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeSlot">รอบเวลา</label>
+                                <select id="timeSlot" required>
+                                    <option value="" disabled selected>เลือกรอบเวลา</option>
+                                    <option value="10:00 - 11:30 น.">10:00 - 11:30 น.</option>
+                                    <option value="11:30 - 13:00 น.">11:30 - 13:00 น.</option>
+                                    <option value="13:00 - 14:30 น.">13:00 - 14:30 น.</option>
+                                    <option value="14:30 - 16:00 น.">14:30 - 16:00 น.</option>
+                                    <option value="16:00 - 17:30 น.">16:00 - 17:30 น.</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">จำนวนคน</label>
+                            <select id="guests" required>
+                                <option value="" disabled selected>เลือกจำนวนคน</option>
+                                <option value="1">1 ท่าน</option>
+                                <option value="2">2 ท่าน</option>
+                                <option value="3">3 ท่าน</option>
+                                <option value="4">4 ท่าน</option>
+                                <option value="5">5 ท่าน</option>
+                                <option value="6">6 ท่าน</option>
+                                <option value="7">7-10 ท่าน</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">ชื่อ - นามสกุล</label>
+                            <input type="text" id="name" placeholder="ชื่อที่ใช้จอง" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทรศัพท์</label>
+                            <input type="tel" id="phone" placeholder="08x-xxx-xxxx" pattern="[0-9]{10}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">หมายเหตุ (ถ้ามี)</label>
+                            <textarea id="notes" rows="2" placeholder="เช่น ต้องการเก้าอี้เด็ก"></textarea>
+                        </div>
+
+                        <div id="errorMessage" class="error-message hidden"></div>
+
+                        <button type="submit" class="btn btn-primary btn-block">ยืนยันการจองโต๊ะ</button>
+                    </form>
+
+                    <div id="successMessage" class="success-message hidden">
+                        <div class="success-icon">✓</div>
+                        <h3>การจองสำเร็จ!</h3>
+                        <p>เลขอ้างอิง: <strong>#B<span id="bookingRef"></span></strong></p>
+                        <div class="success-details">
+                            <p>ชื่อ: <span id="resName"></span></p>
+                            <p>วันที่: <span id="resDate"></span> | เวลา: <span id="resTime"></span></p>
+                            <p>จำนวน: <span id="resGuests"></span> ท่าน</p>
+                        </div>
+                        <p class="warning-text">** แคปหน้าจอนี้ไว้แสดงต่อพนักงาน **<br>หากมาช้ากว่า 15 นาที ขออนุญาตยกเลิกคิว</p>
+                        <button id="resetBtn" class="btn btn-outline btn-block">จองอีกครั้ง</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- TAB 3: Staff Dashboard -->
+    <div id="staff-tab" class="tab-content">
+        <div class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>แดชบอร์ดจัดการคิว</h2>
+                    <p>รายการจองโต๊ะทั้งหมดจากระบบ</p>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อ, เบอร์โทร, เลขอ้างอิง..." class="filter-input">
+                    <input type="date" id="dateFilter" class="filter-input">
+                    <button id="refreshStaffBtn" class="btn btn-outline" style="padding: 10px 20px; margin: 0;">🔄 โหลดข้อมูล</button>
+                </div>
+
+                <div id="staffLoading" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>กำลังโหลดข้อมูล...</p>
+                </div>
+
+                <div id="staffError" class="error-message hidden" style="max-width: 600px; margin: 0 auto 30px;"></div>
+
+                <div id="staffEmpty" class="empty-state hidden">
+                    <p>ยังไม่มีข้อมูลการจอง</p>
+                </div>
+
+                <div id="reservationsList" class="staff-grid">
+                    <!-- Cards will be injected here by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>Brew & Brown</h2>
+                    <p>เติมเต็มทุกวันของคุณด้วยกาแฟแก้วโปรด</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Brew & Brown. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global Toast Notification Element
+        document.body.insertAdjacentHTML('beforeend', '<div id="toastNotification" class="toast hidden"></div>');
+
+        // Supabase Initialization
+        const SUPABASE_URL = 'https://ebgzdrlpokvdggxqwdvc.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViZ3pkcmxwb2t2ZGdneHF3ZHZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5NjcyMjAsImV4cCI6MjA5NzU0MzIyMH0.xMELNHI5fv_i0F7hu3K4jStv9N-9iAmKK1EvNfSdTpw';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const switchBtn = document.querySelector('.switch-booking-btn');
+
+        function switchTab(tabId) {
+            tabBtns.forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            tabContents.forEach(content => {
+                if(content.id === tabId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            window.scrollTo(0, 0);
+
+            // Load staff data if switching to staff tab
+            if (tabId === 'staff-tab') {
+                loadReservations();
+            }
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchTab(btn.dataset.tab);
+            });
+        });
+
+        if(switchBtn) {
+            switchBtn.addEventListener('click', () => {
+                switchTab('booking-tab');
+            });
+        }
+
+        // ==========================
+        // Booking Logic (Insert)
+        // ==========================
+        const dateInput = document.getElementById('bookingDate');
+        const today = new Date().toISOString().split('T')[0];
+        if(dateInput) dateInput.min = today;
+
+        const form = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const resetBtn = document.getElementById('resetBtn');
+        const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+
+        if(form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                errorMessage.classList.add('hidden');
+                errorMessage.textContent = '';
+                
+                const originalBtnText = submitBtn.innerText;
+                submitBtn.innerText = 'กำลังบันทึก...';
+                submitBtn.disabled = true;
+                
+                const date = document.getElementById('bookingDate').value;
+                const timeSelect = document.getElementById('timeSlot');
+                const time = timeSelect.options[timeSelect.selectedIndex].value;
+                const guests = parseInt(document.getElementById('guests').value, 10);
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const notes = document.getElementById('notes').value;
+
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('reservations')
+                        .insert([
+                            {
+                                customer_name: name,
+                                phone_number: phone,
+                                booking_date: date,
+                                time_slot: time,
+                                guests_count: guests,
+                                notes: notes ? notes : null,
+                                status: 'booked'
+                            }
+                        ])
+                        .select(); 
+
+                    if (error) throw error;
+
+                    const insertedData = data[0];
+                    const ref = insertedData.id.split('-').pop().slice(-4).toUpperCase();
+                    
+                    document.getElementById('bookingRef').textContent = ref;
+                    document.getElementById('resDate').textContent = date;
+                    document.getElementById('resTime').textContent = time;
+                    document.getElementById('resGuests').textContent = guests;
+                    document.getElementById('resName').textContent = name;
+
+                    form.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Error inserting data:', error);
+                    errorMessage.textContent = 'เกิดข้อผิดพลาดในการจอง: ' + error.message;
+                    errorMessage.classList.remove('hidden');
+                } finally {
+                    submitBtn.innerText = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        if(resetBtn) {
+            resetBtn.addEventListener('click', function() {
+                form.reset();
+                form.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+            });
+        }
+
+        // ==========================
+        // Staff Dashboard Logic (Fetch & Filter)
+        // ==========================
+        let allReservations = [];
+
+        document.getElementById('refreshStaffBtn').addEventListener('click', loadReservations);
+        document.getElementById('searchInput').addEventListener('input', renderReservations);
+        document.getElementById('dateFilter').addEventListener('change', renderReservations);
+
+        async function loadReservations() {
+            const loading = document.getElementById('staffLoading');
+            const errorBox = document.getElementById('staffError');
+            const container = document.getElementById('reservationsList');
+            const emptyBox = document.getElementById('staffEmpty');
+
+            container.innerHTML = '';
+            loading.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+            emptyBox.classList.add('hidden');
+
+            try {
+                // Fetch data from Supabase, sort by date and time
+                const { data, error } = await supabaseClient
+                    .from('reservations')
+                    .select('*')
+                    .order('booking_date', { ascending: true })
+                    .order('time_slot', { ascending: true });
+
+                if (error) throw error;
+
+                allReservations = data || [];
+                loading.classList.add('hidden');
+                renderReservations();
+
+            } catch (err) {
+                console.error('Fetch error:', err);
+                loading.classList.add('hidden');
+                errorBox.textContent = 'ดึงข้อมูลไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อ (Error: ' + err.message + ')';
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function renderReservations() {
+            const container = document.getElementById('reservationsList');
+            const emptyBox = document.getElementById('staffEmpty');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const dateVal = document.getElementById('dateFilter').value;
+
+            container.innerHTML = '';
+            emptyBox.classList.add('hidden');
+
+            let filtered = allReservations.filter(item => {
+                const ref = item.id.split('-').pop().slice(-4).toLowerCase();
+                const matchSearch = item.customer_name.toLowerCase().includes(searchVal) || 
+                                    item.phone_number.includes(searchVal) || 
+                                    ref.includes(searchVal);
+                const matchDate = dateVal ? item.booking_date === dateVal : true;
+                return matchSearch && matchDate;
+            });
+
+            if (filtered.length === 0) {
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            // Render data as cards
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'staff-card';
+                
+                // Map status to Thai text and colors
+                let statusText = 'รอเช็คอิน';
+                let statusClass = 'status-booked';
+                if (item.status === 'arrived') { statusText = 'เช็คอินแล้ว'; statusClass = 'status-arrived'; }
+                if (item.status === 'no_show') { statusText = 'ไม่มาตามนัด'; statusClass = 'status-noshow'; }
+                if (item.status === 'cancelled') { statusText = 'ยกเลิกแล้ว'; statusClass = 'status-cancelled'; }
+                
+                const ref = item.id.split('-').pop().slice(-4).toUpperCase();
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <span class="ref-id">#B${ref}</span>
+                            <h4 class="card-time">${item.time_slot}</h4>
+                        </div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>วันที่:</strong> ${item.booking_date}</p>
+                        <p><strong>ชื่อ:</strong> ${item.customer_name}</p>
+                        <p><strong>เบอร์โทร:</strong> ${item.phone_number}</p>
+                        <p><strong>จำนวน:</strong> ${item.guests_count} ท่าน</p>
+                        ${item.notes ? `<p class="notes"><strong>หมายเหตุ:</strong> ${item.notes}</p>` : ''}
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-sm btn-checkin" onclick="updateBookingStatus('${item.id}', 'arrived')">เช็คอิน</button>
+                        <button class="btn-sm btn-noshow" onclick="updateBookingStatus('${item.id}', 'no_show')">No-show</button>
+                        <button class="btn-sm btn-cancel" onclick="updateBookingStatus('${item.id}', 'cancelled')">ยกเลิก</button>
+                        <button class="btn-sm btn-delete" onclick="deleteBooking('${item.id}')">ลบ</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Global Action Functions
+        window.showToast = function(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.className = `toast show toast-${type}`;
+            setTimeout(() => {
+                toast.className = 'toast hidden';
+            }, 3000);
+        };
+
+        window.updateBookingStatus = async function(id, newStatus) {
+            try {
+                const { error } = await supabaseClient
+                    .from('reservations')
+                    .update({ status: newStatus })
+                    .eq('id', id);
+
+                if (error) throw error;
+                showToast('อัปเดตสถานะสำเร็จ', 'success');
+                loadReservations(); // refresh list
+            } catch (err) {
+                showToast('Error: ' + err.message, 'error');
+            }
+        };
+
+        window.deleteBooking = async function(id) {
+            if (!confirm('คุณแน่ใจหรือไม่ที่จะลบรายการนี้? (แนะนำใช้ลบเฉพาะข้อมูลทดสอบ หากลูกค้ายกเลิกจริงให้ใช้ปุ่มยกเลิกแทน)')) {
+                return;
+            }
+            try {
+                const { error } = await supabaseClient
+                    .from('reservations')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                showToast('ลบรายการสำเร็จ', 'success');
+                loadReservations(); // refresh list
+            } catch (err) {
+                showToast('Error: ' + err.message, 'error');
+            }
+        };
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
